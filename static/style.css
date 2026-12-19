@@ -70,7 +70,8 @@ article:last-child{border-radius:0 0 19px 19px}
 .mix b{padding:0 10px;border-radius:7px;background:var(--mint);color:#10695d}
 .filters{flex-wrap:wrap}
 .filters input[type=search]{flex:1;min-width:150px}
-.filters select{max-width:190px}
+.filters select{max-width:190px;min-width:145px}
+.filters input[type=date]{min-width:153px}
 .empty{text-align:center;color:var(--muted);padding:70px 15px}
 .empty svg{width:38px;height:38px;margin-bottom:10px;color:var(--main)}
 dialog{color:inherit;width:min(470px,94%);padding:25px;box-shadow:0 22px 100px #08292123}
@@ -105,10 +106,155 @@ footer{margin-top:15px}
  header{margin-bottom:17px}.primary{padding:10px 13px}.stats b{font-size:20px}
  .stats{gap:8px;margin:9px 0 14px}.stats section{padding:12px 8px}.stats i{width:30px;height:34px}
  .layout>div{display:block}.mix{margin-top:12px}
- .schedule>.bar,.filters{padding:11px 12px}.schedule .avatar{display:none}
+ .schedule>.bar,.filters{padding:11px 12px}article:has(.when) .avatar{display:none}
  article:has(.when){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 9px}
  .when{grid-row:span 2;min-width:51px;padding-left:9px}.when small{font-size:10px}
  article:has(.when) .grow{grid-row:span 2}.pill{justify-self:center;padding:2px 7px;font-size:11px}
- .actions{justify-self:center}.filters>*{flex:1;max-width:100%!important}.filters input[type=search]{min-width:100%}
+ .actions{justify-self:center}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .filters input[type=search],.filters select,.filters input[type=date]{width:100%;max-width:100%;min-width:0}
+ .filters input[type=search],.filters input[type=date]{grid-column:1/-1}
+ .filters select{padding:10px 5px;font-size:14px}
+ .filters .link{justify-self:start;padding:8px 0}
+ .filters #count{justify-self:end}
  .pair{flex-wrap:wrap;gap:0}dialog{padding:16px}
+}
+
+/* Day navigation and appointment suggestions */
+.dateTools,.times{display:flex;align-items:center;gap:9px}
+.dateTools button,.times button{border:1px solid var(--line);background:white;padding:7px;border-radius:10px}
+.dateTools button:hover,.times button:hover{background:var(--mint)}
+.times{direction:ltr;flex-wrap:wrap;gap:7px;margin:6px 0}
+.times button{font-size:14px;color:#075e54;background:#effaf6;border-color:#cce7df;flex:1}
+#slots:not(:empty){margin:12px 0 5px;background:#f7f9f9;border-radius:12px;padding:9px 12px;font-size:14px}
+.free{color:#006f5c}.busy{color:#ad3528}
+#details{color:var(--main);font-weight:600}
+.calendar .bar small:before{content:"";display:inline-block;border-radius:50%;background:#df9145;width:6px;height:6px;margin-left:5px}
+dialog{max-height:92dvh;overflow:auto}
+dialog footer{position:sticky;bottom:-1px;background:white;padding:10px 0}
+aside{overflow:auto}
+.stats section>div{min-width:0;overflow-wrap:anywhere}
+#toast{pointer-events:none}
+@media(max-width:570px){
+ .dateTools{gap:5px}.heading h2{font-size:14px}
+ .heading button{padding:6px}.heading{gap:5px}
+ .pair:has([name=day]){display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+ .pair label{min-width:0}
+ input,select{font-size:16px}
+ input[type=date],input[type=time]{padding:9px 5px;font-size:14px}
+ .when small{font-size:12px}
+ .filters input[type=date]{direction:ltr}
+ .actions button{min-height:38px;min-width:38px}
+ .actions svg{width:18px;height:18px}
+ .times{gap:4px}.times button{padding:7px 4px}
+}
+@media(max-width:360px){
+ nav button{font-size:12px;padding-inline:3px}
+ .stats i{display:none}
+ .filters select{grid-column:1/-1}
+ .when small{font-size:10px}
+ .heading h2{font-size:13px}
+ .pair:has([name=day]){grid-template-columns:1fr}
+}
+
+/* Local access, working week and linked records */
+#gate{width:min(92%,440px);margin:10vh auto 0;padding:30px;display:grid;gap:17px}
+#gate h1{font-size:23px}
+#gate .brand{color:var(--main);padding:0}
+#gate label{margin-top:0}
+#gate button{margin-top:12px;width:100%}
+#loginError{color:#ad3528}
+.account{display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.account button{font-size:14px;color:var(--main);padding:6px}
+#mode{display:inline-block;color:#29625a;background:#e6f4ee;border-radius:9px;font-size:13px;padding:5px 12px;margin-bottom:12px}
+.workday,.weekHead{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;align-items:center;gap:7px;margin:6px 0}
+.weekHead{margin-top:15px;color:var(--muted);font-size:13px}
+.workday label{display:flex;align-items:center;gap:6px;margin:0;font-size:14px}
+.workday input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--main)}
+.workday input[type=time]{padding:7px 2px;font-size:13px;direction:ltr}
+.workday input:disabled{opacity:.38;background:#eff2f2}
+.history{font-size:13px}
+.actions [data-act=book]{color:var(--main);background:#e9f7f0;border-radius:50%;margin-left:5px}
+.filters #customer{max-width:190px}
+.filters:has(#customer) #count{flex-basis:100%}
+@media(max-width:1010px){
+ aside{flex-wrap:wrap;gap:6px}
+ .account{padding:0;margin:0;border:0;gap:8px}
+ .notice{margin-bottom:6px}
+}
+@media(max-width:780px){
+ aside{position:relative}
+ .account{position:absolute;inset:12px 12px auto;pointer-events:none}
+ .account button{pointer-events:auto;font-size:13px}
+ .account button:first-child{margin-left:auto}
+}
+@media(max-width:570px){
+ #mode{font-size:12px;padding:4px 8px}
+ .filters #customer,.filters:has(#customer) #count{grid-column:1/-1;max-width:100%;width:100%}
+ article:has(.history){display:grid;grid-template-columns:1fr auto;gap:6px}
+ article:has(.history) .avatar{display:none}
+ article:has(.history) .grow{grid-row:span 2}
+ .history{padding:5px}
+ .workday input[type=time]{font-size:12px}
+}
+@media(max-width:385px){
+ .workday{grid-template-columns:1fr 1fr}
+ .workday label{grid-column:1/-1}
+ .weekHead{display:none}
+ .account button{font-size:12px;padding:3px}
+}
+
+
+#gate bdi{white-space:nowrap}
+.opening{white-space:normal;text-align:right;padding-inline:0}
+@media(max-width:570px){
+ .filters:has(#customer) #service{grid-column:2;grid-row:3}
+ .filters:has(#customer) #status{grid-column:1;grid-row:3}
+ .filters:has(#customer) #count{width:auto;grid-column:2;max-width:100%}
+ .filters:has(#customer) #count:not(:empty){line-height:1.45}
+ .account button{min-height:34px}
+}
+@media(max-width:385px){
+ .weekHead{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}
+ .weekHead span:first-child{display:none}
+ .workday{gap:4px}
+}
+@media(max-width:360px){
+ .filters:has(#customer) #service,.filters:has(#customer) #status{grid-column:1/-1;grid-row:auto}
+ .account button{font-size:11px}
+}
+
+.modebar{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+#manage{padding:5px 0;font-size:14px}
+#grants{width:min(96%,520px)}
+#grants p{font-size:14px;color:var(--muted);margin:7px 0 12px}
+#roles section{padding:15px;margin:12px 0;background:#f9fcfb}
+#roles button{font-size:14px;padding:8px 14px}
+#issued{color:#075e54}
+#issued code{display:block;padding:9px;background:#e1f5ee;border-radius:8px;user-select:all;overflow-wrap:anywhere}
+#events{margin-top:12px}
+#events .bar{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.revoke{color:#b33b31}
+.actions:empty{display:none}
+@media(max-width:480px){
+ .modebar{gap:4px;flex-wrap:wrap;margin-bottom:9px}
+ #mode{font-size:11px;padding:4px 6px;margin:0}
+ #manage{font-size:12px}
+}
+
+.utilities{display:flex;gap:14px;align-items:center}
+#report{padding:5px 0;font-size:14px}
+#reportBox{width:min(460px,95%)}
+#totals{margin:16px 0}
+#totals .bar{font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+#totals .bar span{overflow-wrap:anywhere}
+#totals .bar strong{white-space:nowrap}
+#totals h3{margin-top:14px}
+.amount{background:#104e4b;color:white;border-radius:15px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.amount b{font-size:23px}
+@media(max-width:570px){
+ .modebar{flex-wrap:wrap;gap:4px;margin:0 0 10px}
+ .utilities{gap:15px}
+ #report{font-size:13px}
+ #mode{margin:0}
 }

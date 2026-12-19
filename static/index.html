@@ -8,23 +8,56 @@
 <script src="/app.js" defer></script>
 </head>
 <body>
+<section id="gate" hidden aria-labelledby="gateTitle">
+  <div class="brand">موعد</div>
+  <h1 id="gateTitle">فتح الجدول المحلي</h1>
+  <p>انسخ رمز التشغيل من نافذة الأمر بعد عبارة <bdi>Local unlock code</bdi>. أو أدخل رمزًا مؤقتًا أصدره المالك. تنتهي الرموز عند إعادة تشغيل الخادم.</p>
+  <form id="unlock" autocomplete="off">
+    <label>رمز التشغيل<input id="code" dir="ltr" autocomplete="off" type="password" required maxlength="64" spellcheck="false"></label>
+    <p id="loginError" role="alert"></p>
+    <button class="primary" type="submit">فتح الجدول</button>
+  </form>
+  <small>عرض محلي لمستخدم واحد. استخدم بيانات وهمية فقط. لعرض مؤقت شغّل <bdi>mawid.cmd demo</bdi> على المنفذ 4318.</small>
+</section>
 <aside>
   <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="5" width="44" height="41" rx="13" fill="#08776c"/><path stroke="white" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M15 4v8M33 4v8M14 26l7 7 13-14"/></svg>موعد</div>
   <nav aria-label="الأقسام"></nav>
+  <div class="account"><button type="button" data-act="hours" hidden>ساعات العمل</button><button type="button" id="lock" hidden>قفل</button></div>
   <div class="local"><strong>تجربة محلية · مستخدم واحد</strong><br>بيانات وهمية فقط<br>غير مهيّأة للنشر على الإنترنت</div>
 </aside>
 <main>
-  <div class="notice">نسخة محلية لمستخدم واحد · بيانات وهمية فقط · غير مهيّأة للنشر على الإنترنت</div>
+  <div class="notice">عرض محلي فردي · بيانات وهمية فقط · غير جاهز للنشر</div>
+  <div class="modebar"><div id="mode" hidden></div>
+  <div class="utilities">
+    <button type="button" id="report" class="link" hidden>ملخص الشهر</button>
+    <button type="button" id="manage" class="link" hidden>الصلاحيات والنشاط</button>
+  </div></div>
   <header><div><small id="today"></small><h1></h1></div><button class="primary" id="add"></button></header>
   <div id="content" aria-live="polite">جارٍ تحميل المواعيد…</div>
 </main>
 <dialog aria-labelledby="dialogTitle">
-<form id="editor">
+<form id="editor" autocomplete="off" method="post">
 <div class="bar"><h2 id="dialogTitle"></h2><button type="button" data-act="close" aria-label="إغلاق">×</button></div>
 <div id="fields"></div>
 <p id="error" role="alert"></p>
-<footer><button class="primary" id="save">حفظ</button><button type="button" data-act="close">تراجع</button></footer>
+<button type="button" data-act="reload" id="reload" class="link" hidden>إعادة التحميل وتجاهل المسودة</button>
+<footer><button type="submit" class="primary" id="save">حفظ</button><button type="button" data-act="close">تراجع</button></footer>
 </form>
+</dialog>
+<dialog id="reportBox" aria-labelledby="reportTitle">
+  <div class="bar"><h2 id="reportTitle">ملخص الشهر</h2><button type="button" id="closeReport" aria-label="إغلاق">×</button></div>
+  <label>شهر المواعيد<input type="month" id="month" min="1000-01" max="9999-12" required></label>
+  <div id="totals" aria-live="polite"></div>
+  <small>القيمة هي مجموع أسعار الحجوزات المكتملة قبل أي مصاريف. لا تشير إلى مبالغ محصّلة أو أرباح.</small>
+</dialog>
+<dialog id="grants" aria-labelledby="grantsTitle">
+  <div class="bar"><h2 id="grantsTitle">الصلاحيات والنشاط</h2><button type="button" id="dismiss" aria-label="إغلاق">×</button></div>
+  <p>الرمز صالح لساعة واحدة على هذا الجهاز. إصداره مجددًا يبطل السابق للدور نفسه.</p>
+  <div id="issued" role="status"></div>
+  <div id="roles"></div>
+  <h3>نشاط التشغيل الحالي</h3>
+  <small>آخر 40 عملية ناجحة دون أسماء أو أرقام هواتف. يزول السجل عند إيقاف الخادم.</small>
+  <div id="events"></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>

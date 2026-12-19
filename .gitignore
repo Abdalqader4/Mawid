@@ -1,7 +1,11 @@
 # Only the reviewed source tree belongs in Git.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
+!/backup.js
+!/restore.js
+!/permissions.js
 !/mawid.cmd
 !/server.js
 !/store.js
@@ -13,14 +17,19 @@
 !/tests/
 /tests/*
 !/tests/flow.test.js
+!/tests/browser.js
 
 # Local state and sensitive material
+recovered-*/
+backups/
 data/
 tmp/
 node_modules/
 .cache/
 coverage/
 .env*
+*.enc
+*.partial
 *.db*
 *.sqlite*
 *.log
