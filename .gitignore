@@ -1,0 +1,31 @@
+# Only the reviewed source tree belongs in Git.
+/*
+!/.gitignore
+!/README.md
+!/mawid.cmd
+!/server.js
+!/store.js
+!/static/
+/static/*
+!/static/index.html
+!/static/app.js
+!/static/style.css
+!/tests/
+/tests/*
+!/tests/flow.test.js
+
+# Local state and sensitive material
+data/
+tmp/
+node_modules/
+.cache/
+coverage/
+.env*
+*.db*
+*.sqlite*
+*.log
+*.zip
+*.pem
+*.key
+*.pfx
+secrets*

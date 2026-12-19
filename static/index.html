@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موعد | إدارة الحجوزات</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="5" width="44" height="41" rx="13" fill="#08776c"/><path stroke="white" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M15 4v8M33 4v8M14 26l7 7 13-14"/></svg>موعد</div>
+  <nav aria-label="الأقسام"></nav>
+  <div class="local"><strong>تجربة محلية · مستخدم واحد</strong><br>بيانات وهمية فقط<br>غير مهيّأة للنشر على الإنترنت</div>
+</aside>
+<main>
+  <div class="notice">نسخة محلية لمستخدم واحد · بيانات وهمية فقط · غير مهيّأة للنشر على الإنترنت</div>
+  <header><div><small id="today"></small><h1></h1></div><button class="primary" id="add"></button></header>
+  <div id="content" aria-live="polite">جارٍ تحميل المواعيد…</div>
+</main>
+<dialog aria-labelledby="dialogTitle">
+<form id="editor">
+<div class="bar"><h2 id="dialogTitle"></h2><button type="button" data-act="close" aria-label="إغلاق">×</button></div>
+<div id="fields"></div>
+<p id="error" role="alert"></p>
+<footer><button class="primary" id="save">حفظ</button><button type="button" data-act="close">تراجع</button></footer>
+</form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
